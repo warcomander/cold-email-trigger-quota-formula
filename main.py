@@ -36,11 +36,17 @@ def filled_example_follows_formula() -> bool:
     )
 
 
+def word_count() -> int:
+    # The brief caps formula plus example at under 40 words total;
+    # this entry uses 23, leaving the subject line glance-readable.
+    return len(ENTRY.split())
+
+
 def check_entry() -> None:
     # Gates: UTF-8 text 1-280 characters, under 40 words total,
     # one line, formula plus filled example.
     assert 1 <= len(ENTRY) <= 280
-    assert len(ENTRY.split()) < 40
+    assert word_count() < 40
     assert "\n" not in ENTRY
     assert len(trigger_event_slots()) == 3
     assert filled_example_follows_formula()
